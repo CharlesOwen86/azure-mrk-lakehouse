@@ -1,0 +1,62 @@
+# Secrets and local config
+.env
+*.pem
+*.key
+*.pfx
+credentials
+terraform.tfvars
+*.tfvars
+!*.tfvars.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.envrc
+
+# Tests / coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local lake products (committed samples stay under sample_data/)
+data/lake/bronze/**
+!data/lake/bronze/.gitkeep
+data/lake/silver/**
+!data/lake/silver/.gitkeep
+data/lake/gold/**
+!data/lake/gold/.gitkeep
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.vs/
+logs/
+.ipynb_checkpoints/
+
+# Azure / Databricks local
+.databricks/
+databricks.cfg
+azureProfile.json
+.env.*
+!.env.example

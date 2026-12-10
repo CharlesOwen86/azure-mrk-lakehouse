@@ -1,0 +1,25 @@
+{
+  "name": "ds_adls_bronze_parquet",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "ls_adls",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "tableName": { "type": "string" },
+      "ingestDate": { "type": "string" }
+    },
+    "type": "Parquet",
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": "bronze",
+        "folderPath": {
+          "value": "@concat(dataset().tableName, '/ingest_date=', dataset().ingestDate)",
+          "type": "Expression"
+        }
+      },
+      "compressionCodec": "snappy"
+    }
+  }
+}

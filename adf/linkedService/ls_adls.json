@@ -1,0 +1,9 @@
+{
+  "name": "ls_adls",
+  "properties": {
+    "type": "AzureBlobFS",
+    "typeProperties": {
+      "url": "https://stcedartidePLACEHOLDER.dfs.core.windows.net"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "ls_synapse",
+  "properties": {
+    "type": "AzureSqlDW",
+    "typeProperties": {
+      "connectionString": {
+        "type": "AzureKeyVaultSecret",
+        "store": {
+          "referenceName": "ls_key_vault",
+          "type": "LinkedServiceReference"
+        },
+        "secretName": "synapse-sql-connection-string"
+      }
+    }
+  }
+}

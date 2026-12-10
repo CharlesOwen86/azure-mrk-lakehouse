@@ -1,0 +1,19 @@
+# Copy to terraform.tfvars (gitignored). Never commit the filled-in file.
+#   copy terraform\terraform.tfvars.example terraform\terraform.tfvars
+#
+# There is no `terraform apply` in CI.
+
+location     = "eastus"
+project_name = "cedartide"
+environment  = "dev"
+
+enable_resource_group = false
+enable_storage        = false
+enable_data_factory   = false
+enable_databricks     = false
+enable_synapse        = false
+enable_key_vault      = false
+enable_rbac           = false
+
+engineers_object_id = ""
+analysts_object_id  = ""

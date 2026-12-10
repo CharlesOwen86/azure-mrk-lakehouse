@@ -1,0 +1,25 @@
+{
+  "name": "tr_daily_e2e",
+  "properties": {
+    "type": "ScheduleTrigger",
+    "typeProperties": {
+      "recurrence": {
+        "frequency": "Day",
+        "interval": 1,
+        "startTime": "2026-03-15T07:00:00Z",
+        "timeZone": "Pacific Standard Time"
+      }
+    },
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "pl_e2e_lakehouse",
+          "type": "PipelineReference"
+        },
+        "parameters": {
+          "storageAccount": "stcedartidePLACEHOLDER"
+        }
+      }
+    ]
+  }
+}

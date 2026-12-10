@@ -1,0 +1,7 @@
+{
+  "name": "ir_selfhosted",
+  "properties": {
+    "type": "SelfHosted",
+    "description": "On-prem SQL Server gateway for CedarTide. Install on the shop network; no keys in git."
+  }
+}

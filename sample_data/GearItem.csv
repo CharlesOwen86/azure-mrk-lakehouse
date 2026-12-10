@@ -1,0 +1,11 @@
+GearSKU,GearName,CategoryID,SupplierID,ListPrice,WeightKg,IsDiscontinued
+CT-KAYAK-12,Cedar 12ft touring kayak,C-01,S-10,1840.00,19.50,0
+CT-KAYAK-14,Tide 14ft expedition kayak,C-01,S-10,2145.00,22.00,0
+CT-PFD-PRO,Salish foam PFD,C-02,S-30,89.50,0.90,0
+CT-PFD-KID,Harbor youth PFD,C-02,S-30,64.00,0.55,0
+CT-THROW-70,70ft throw bag,C-02,S-20,42.00,0.70,0
+CT-LINE-8,8mm dock line (50ft),C-03,S-20,36.50,1.80,0
+CT-CLEAT-6,6in bronze cleat,C-03,S-20,18.75,0.40,0
+CT-TENT-3,Spruce 3-person tent,C-04,S-10,289.00,3.10,0
+CT-STOVE-1,Tide pocket stove,C-04,S-30,54.00,0.35,1
+CT-DRY-20,20L dry bag,C-04,S-30,28.00,0.25,0

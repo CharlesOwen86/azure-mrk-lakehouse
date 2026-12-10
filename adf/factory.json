@@ -1,0 +1,15 @@
+{
+  "name": "adf-cedartide-lakehouse",
+  "location": "eastus",
+  "identity": {
+    "type": "SystemAssigned"
+  },
+  "properties": {
+    "globalParameters": {
+      "storageAccount": {
+        "type": "string",
+        "value": "stcedartidePLACEHOLDER"
+      }
+    }
+  }
+}

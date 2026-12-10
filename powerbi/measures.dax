@@ -1,0 +1,29 @@
+-- Cedar & Tide Outfitters — gold semantic model (Synapse serverless views).
+-- Connect Power BI to gold.fact_ticket_line with dim_* relationships on the keys.
+
+Net Sales :=
+SUM ( fact_ticket_line[line_amount] )
+
+Ticket Count :=
+DISTINCTCOUNT ( fact_ticket_line[ticket_id] )
+
+Units Sold :=
+SUM ( fact_ticket_line[qty] )
+
+Avg Line Amount :=
+DIVIDE ( [Net Sales], COUNTROWS ( fact_ticket_line ) )
+
+Active Members :=
+CALCULATE (
+    DISTINCTCOUNT ( dim_member[member_id] ),
+    dim_member[is_active] = TRUE ()
+)
+
+Coast Sales :=
+CALCULATE ( [Net Sales], ALLEXCEPT ( dim_depot, dim_depot[coast_region] ) )
+
+Discontinued Mix :=
+CALCULATE (
+    [Net Sales],
+    dim_gear[is_discontinued] = TRUE ()
+)

@@ -1,0 +1,5 @@
+CategoryID,CategoryName,ParentCategory
+C-01,Human-powered craft,Watercraft
+C-02,Safety and flotation,Safety
+C-03,Line and hardware,Rigging
+C-04,Camp and trail,Shore

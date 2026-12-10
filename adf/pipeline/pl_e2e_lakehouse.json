@@ -1,0 +1,65 @@
+{
+  "name": "pl_e2e_lakehouse",
+  "properties": {
+    "description": "Part 11: ingest, transform, load. Storage account is a pipeline parameter, not a secret.",
+    "parameters": {
+      "storageAccount": {
+        "type": "string",
+        "defaultValue": "stcedartidePLACEHOLDER"
+      }
+    },
+    "activities": [
+      {
+        "name": "IngestOnPremToBronze",
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "pl_ingest_onprem_to_bronze",
+            "type": "PipelineReference"
+          },
+          "waitOnCompletion": true
+        }
+      },
+      {
+        "name": "TransformDatabricks",
+        "type": "ExecutePipeline",
+        "dependsOn": [
+          {
+            "activity": "IngestOnPremToBronze",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "pl_transform_databricks",
+            "type": "PipelineReference"
+          },
+          "waitOnCompletion": true,
+          "parameters": {
+            "storageAccount": {
+              "value": "@pipeline().parameters.storageAccount",
+              "type": "Expression"
+            }
+          }
+        }
+      },
+      {
+        "name": "LoadSynapse",
+        "type": "ExecutePipeline",
+        "dependsOn": [
+          {
+            "activity": "TransformDatabricks",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "pl_load_synapse",
+            "type": "PipelineReference"
+          },
+          "waitOnCompletion": true
+        }
+      }
+    ]
+  }
+}

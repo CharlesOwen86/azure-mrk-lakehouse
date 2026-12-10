@@ -1,0 +1,74 @@
+{
+  "name": "pl_transform_databricks",
+  "properties": {
+    "description": "Bronze to silver to gold Databricks notebooks, then quality gates.",
+    "parameters": {
+      "storageAccount": { "type": "string" }
+    },
+    "activities": [
+      {
+        "name": "NbBronzeToSilver",
+        "type": "DatabricksNotebook",
+        "linkedServiceName": {
+          "referenceName": "ls_databricks",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "notebookPath": "/Workspace/lakehouse/01_bronze_to_silver",
+          "baseParameters": {
+            "storage_account": {
+              "value": "@pipeline().parameters.storageAccount",
+              "type": "Expression"
+            }
+          }
+        }
+      },
+      {
+        "name": "NbSilverToGold",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "NbBronzeToSilver",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "linkedServiceName": {
+          "referenceName": "ls_databricks",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "notebookPath": "/Workspace/lakehouse/02_silver_to_gold",
+          "baseParameters": {
+            "storage_account": {
+              "value": "@pipeline().parameters.storageAccount",
+              "type": "Expression"
+            }
+          }
+        }
+      },
+      {
+        "name": "NbQualityChecks",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "NbSilverToGold",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "linkedServiceName": {
+          "referenceName": "ls_databricks",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "notebookPath": "/Workspace/lakehouse/03_quality_checks",
+          "baseParameters": {
+            "storage_account": {
+              "value": "@pipeline().parameters.storageAccount",
+              "type": "Expression"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

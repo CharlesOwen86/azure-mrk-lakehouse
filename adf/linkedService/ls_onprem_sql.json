@@ -1,0 +1,20 @@
+{
+  "name": "ls_onprem_sql",
+  "properties": {
+    "type": "SqlServer",
+    "connectVia": {
+      "referenceName": "ir_selfhosted",
+      "type": "IntegrationRuntimeReference"
+    },
+    "typeProperties": {
+      "connectionString": {
+        "type": "AzureKeyVaultSecret",
+        "store": {
+          "referenceName": "ls_key_vault",
+          "type": "LinkedServiceReference"
+        },
+        "secretName": "onprem-sql-connection-string"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "pl_load_synapse",
+  "properties": {
+    "description": "Refresh Synapse serverless gold views after Delta writes.",
+    "activities": [
+      {
+        "name": "SpRefreshGoldViews",
+        "type": "SqlServerStoredProcedure",
+        "linkedServiceName": {
+          "referenceName": "ls_synapse",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[usp_refresh_gold_views]"
+        }
+      }
+    ]
+  }
+}

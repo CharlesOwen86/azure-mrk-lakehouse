@@ -1,0 +1,7 @@
+MemberID,MemberName,HarborCity,CoastRegion,ContactEmail,MemberSince,IsActive
+M-1001,Salish Kayak Co-op,Port Townsend,Salish Sea,ops@salishkayak.example,2018-03-12,1
+M-1002,  Rainshadow Paddles  ,Sequim,Salish Sea,hello@rainshadow.example,2019/07/04,1
+M-1003,Neah Bay Outfitters,Neah Bay,Pacific Coast,dock@neahbay.example,03/18/2016,1
+M-1004,Columbia Gorge Marine,Hood River,Columbia Gorge,gear@gorge-marine.example,2020-11-01,1
+M-1005,Tillamook Tide Co,Tillamook,Pacific Coast,orders@tillamooktide.example,2017-05-22,0
+M-1006,San Juan Chart Room,Friday Harbor,Salish Sea,charts@sanjuan.example,2021-02-14,1

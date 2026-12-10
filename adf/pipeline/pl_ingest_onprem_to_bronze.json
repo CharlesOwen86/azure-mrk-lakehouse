@@ -1,0 +1,81 @@
+{
+  "name": "pl_ingest_onprem_to_bronze",
+  "properties": {
+    "description": "Lookup IngestManifest then Copy each CedarTide table to bronze parquet.",
+    "activities": [
+      {
+        "name": "LookupIngestManifest",
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": "SELECT TableName, BronzePath FROM dbo.IngestManifest WHERE IsEnabled = 1"
+          },
+          "dataset": {
+            "referenceName": "ds_sql_ingest_manifest",
+            "type": "DatasetReference"
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "ForEachTable",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "LookupIngestManifest",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@activity('LookupIngestManifest').output.value",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "CopyTableToBronze",
+              "type": "Copy",
+              "inputs": [
+                {
+                  "referenceName": "ds_sql_table",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "tableName": {
+                      "value": "@item().TableName",
+                      "type": "Expression"
+                    }
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "referenceName": "ds_adls_bronze_parquet",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "tableName": {
+                      "value": "@item().BronzePath",
+                      "type": "Expression"
+                    },
+                    "ingestDate": {
+                      "value": "@formatDateTime(utcNow(), 'yyyy-MM-dd')",
+                      "type": "Expression"
+                    }
+                  }
+                }
+              ],
+              "typeProperties": {
+                "source": { "type": "SqlServerSource" },
+                "sink": {
+                  "type": "ParquetSink",
+                  "storeSettings": { "type": "AzureBlobFSWriteSettings" }
+                },
+                "enableStaging": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

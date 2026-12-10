@@ -1,0 +1,19 @@
+{
+  "name": "ds_sql_ingest_manifest",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "ls_onprem_sql",
+      "type": "LinkedServiceReference"
+    },
+    "type": "SqlServerTable",
+    "schema": [
+      { "name": "TableName", "type": "String" },
+      { "name": "BronzePath", "type": "String" },
+      { "name": "IsEnabled", "type": "Boolean" }
+    ],
+    "typeProperties": {
+      "schema": "dbo",
+      "table": "IngestManifest"
+    }
+  }
+}
